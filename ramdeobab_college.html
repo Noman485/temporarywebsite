@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ramdeobab College</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #333;
+    }
+
+    /* NAV */
+    nav {
+      background: #1a3a5c;
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 0;
+    }
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+      background: #f5c518;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: bold;
+      color: #1a3a5c;
+    }
+    .logo-text h1 {
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .logo-text p {
+      color: #aac4e0;
+      font-size: 11px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 4px;
+    }
+    nav ul li a {
+      color: #cce0f5;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background 0.2s;
+      display: block;
+    }
+    nav ul li a:hover {
+      background: #2a5480;
+      color: #fff;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #1a3a5c 0%, #2e6da4 60%, #3a8cc7 100%);
+      color: #fff;
+      padding: 90px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 300px; height: 300px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -80px;
+      width: 400px; height: 400px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 50%;
+    }
+    .hero h2 {
+      font-size: 46px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .hero h2 span { color: #f5c518; }
+    .hero p {
+      font-size: 18px;
+      max-width: 600px;
+      margin: 0 auto 30px;
+      color: #cce0f5;
+      line-height: 1.6;
+    }
+    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      padding: 13px 30px;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+      display: inline-block;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.2); }
+    .btn-primary { background: #f5c518; color: #1a3a5c; }
+    .btn-outline { background: transparent; color: #fff; border: 2px solid #fff; }
+
+    /* STATS BAR */
+    .stats {
+      background: #fff;
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      border-bottom: 1px solid #e5e5e5;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .stat-item {
+      padding: 28px 50px;
+      text-align: center;
+      border-right: 1px solid #e5e5e5;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-item h3 { font-size: 32px; font-weight: 800; color: #1a3a5c; }
+    .stat-item p { font-size: 13px; color: #777; margin-top: 4px; }
+
+    /* SECTIONS */
+    section { padding: 70px 40px; }
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    .section-title h2 {
+      font-size: 32px;
+      font-weight: 700;
+      color: #1a3a5c;
+      margin-bottom: 10px;
+    }
+    .section-title p { color: #777; font-size: 15px; }
+    .section-title .line {
+      width: 60px;
+      height: 4px;
+      background: #f5c518;
+      margin: 14px auto 0;
+      border-radius: 2px;
+    }
+
+    /* ABOUT */
+    #about { background: #f9fbfd; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      max-width: 1100px;
+      margin: 0 auto;
+      align-items: center;
+    }
+    .about-img {
+      background: linear-gradient(135deg, #1a3a5c, #3a8cc7);
+      border-radius: 12px;
+      height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+    }
+    .about-content h3 {
+      font-size: 26px;
+      color: #1a3a5c;
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+    .about-content p {
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: 14px;
+      font-size: 15px;
+    }
+    .about-list { list-style: none; margin-top: 10px; }
+    .about-list li {
+      padding: 6px 0;
+      color: #444;
+      font-size: 14px;
+    }
+    .about-list li::before { content: "✔ "; color: #2e6da4; font-weight: bold; }
+
+    /* COURSES */
+    #courses { background: #fff; }
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .course-card {
+      border: 1px solid #e5eef7;
+      border-radius: 10px;
+      padding: 28px 24px;
+      transition: box-shadow 0.2s, transform 0.2s;
+      background: #fff;
+    }
+    .course-card:hover {
+      box-shadow: 0 8px 28px rgba(26,58,92,0.12);
+      transform: translateY(-4px);
+    }
+    .course-icon {
+      font-size: 40px;
+      margin-bottom: 14px;
+    }
+    .course-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #1a3a5c;
+      margin-bottom: 8px;
+    }
+    .course-card p { font-size: 13px; color: #666; line-height: 1.6; }
+    .course-badge {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 4px 12px;
+      background: #e8f1fa;
+      color: #2e6da4;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* FACILITIES */
+    #facilities { background: #f9fbfd; }
+    .facilities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .facility-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    }
+    .facility-card .icon { font-size: 38px; margin-bottom: 12px; }
+    .facility-card h4 { font-size: 15px; font-weight: 700; color: #1a3a5c; margin-bottom: 6px; }
+    .facility-card p { font-size: 12px; color: #777; }
+
+    /* CONTACT */
+    #contact { background: #1a3a5c; color: #fff; }
+    #contact .section-title h2 { color: #fff; }
+    #contact .section-title p { color: #aac4e0; }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .contact-info h3 {
+      font-size: 20px;
+      margin-bottom: 20px;
+      color: #f5c518;
+    }
+    .contact-info p {
+      font-size: 14px;
+      color: #cce0f5;
+      margin-bottom: 14px;
+      line-height: 1.7;
+    }
+    .contact-info p strong { color: #fff; }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      border-radius: 6px;
+      border: 1px solid #2a5480;
+      background: #12294a;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+      transition: border 0.2s;
+    }
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder { color: #6a90b0; }
+    .contact-form input:focus,
+    .contact-form textarea:focus { border-color: #f5c518; }
+    .contact-form textarea { resize: vertical; min-height: 100px; }
+    .contact-form button {
+      background: #f5c518;
+      color: #1a3a5c;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.2s;
+    }
+    .contact-form button:hover { background: #e0b010; }
+
+    /* FOOTER */
+    footer {
+      background: #0f2236;
+      color: #6a90b0;
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+    }
+    footer span { color: #aac4e0; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+      .hero h2 { font-size: 30px; }
+      .stats { flex-wrap: wrap; }
+      .stat-item { border-right: none; border-bottom: 1px solid #e5e5e5; width: 50%; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      section { padding: 50px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">R</div>
+    <div class="logo-text">
+      <h1>Ramdeobab College</h1>
+      <p>Excellence in Education</p>
+    </div>
+  </div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#facilities">Facilities</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <h2>Welcome to <span>Ramdeobab College</span></h2>
+  <p>Shaping the leaders of tomorrow through quality education, innovation, and values since 1985.</p>
+  <div class="hero-btns">
+    <a href="#courses" class="btn btn-primary">Explore Courses</a>
+    <a href="#contact" class="btn btn-outline">Contact Us</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-item">
+    <h3>5000+</h3>
+    <p>Students Enrolled</p>
+  </div>
+  <div class="stat-item">
+    <h3>150+</h3>
+    <p>Faculty Members</p>
+  </div>
+  <div class="stat-item">
+    <h3>30+</h3>
+    <p>Courses Offered</p>
+  </div>
+  <div class="stat-item">
+    <h3>40+</h3>
+    <p>Years of Excellence</p>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-title">
+    <h2>About Our College</h2>
+    <p>A legacy of academic excellence and holistic development</p>
+    <div class="line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-img">🎓</div>
+    <div class="about-content">
+      <h3>Building Futures Since 1985</h3>
+      <p>Ramdeobab College is a premier institution committed to providing world-class education. We combine academic rigor with practical learning to prepare students for the challenges of the modern world.</p>
+      <p>Our campus fosters a vibrant learning environment where students are encouraged to explore, innovate, and grow into well-rounded individuals.</p>
+      <ul class="about-list">
+        <li>NAAC Accredited Institution</li>
+        <li>Industry-linked curriculum</li>
+        <li>Experienced and dedicated faculty</li>
+        <li>State-of-the-art infrastructure</li>
+        <li>Excellent placement record</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="section-title">
+    <h2>Our Courses</h2>
+    <p>Diverse programs designed to match your passion and career goals</p>
+    <div class="line"></div>
+  </div>
+  <div class="courses-grid">
+    <div class="course-card">
+      <div class="course-icon">💻</div>
+      <h3>B.Sc. Computer Science</h3>
+      <p>Comprehensive program covering programming, data structures, AI, and software development.</p>
+      <span class="course-badge">3 Years</span>
+    </div>
+    <div class="course-card">
+      <div class="course-icon">⚙️</div>
+      <h3>B.E. Mechanical Engineering</h3>
+      <p>Design, analysis and manufacturing with hands-on industry projects.</p>
+      <span class="course-badge">4 Years</span>
+    </div>
+    <div class="course-card">
+      <div class="course-icon">📊</div>
+      <h3>B.Com. Commerce</h3>
+      <p>Finance, accounting, economics and business management for future commerce leaders.</p>
+      <span class="course-badge">3 Years</span>
+    </div>
+    <div class="course-card">
+      <div class="course-icon">🔬</div>
+      <h3>B.Sc. Biotechnology</h3>
+      <p>Modern biology, genetics and lab techniques for careers in research and healthcare.</p>
+      <span class="course-badge">3 Years</span>
+    </div>
+    <div class="course-card">
+      <div class="course-icon">📚</div>
+      <h3>B.A. Arts</h3>
+      <p>History, literature, psychology and social sciences for a broad humanistic education.</p>
+      <span class="course-badge">3 Years</span>
+    </div>
+    <div class="course-card">
+      <div class="course-icon">🏗️</div>
+      <h3>B.E. Civil Engineering</h3>
+      <p>Infrastructure design, structural analysis and construction management.</p>
+      <span class="course-badge">4 Years</span>
+    </div>
+  </div>
+</section>
+
+<!-- FACILITIES -->
+<section id="facilities">
+  <div class="section-title">
+    <h2>Campus Facilities</h2>
+    <p>Everything you need for an enriching college experience</p>
+    <div class="line"></div>
+  </div>
+  <div class="facilities-grid">
+    <div class="facility-card">
+      <div class="icon">📖</div>
+      <h4>Library</h4>
+      <p>50,000+ books, journals and digital resources</p>
+    </div>
+    <div class="facility-card">
+      <div class="icon">🖥️</div>
+      <h4>Computer Labs</h4>
+      <p>Modern labs with high-speed internet</p>
+    </div>
+    <div class="facility-card">
+      <div class="icon">⚽</div>
+      <h4>Sports Ground</h4>
+      <p>Cricket, football, basketball and more</p>
+    </div>
+    <div class="facility-card">
+      <div class="icon">🏠</div>
+      <h4>Hostel</h4>
+      <p>Separate hostels for boys and girls</p>
+    </div>
+    <div class="facility-card">
+      <div class="icon">🍽️</div>
+      <h4>Canteen</h4>
+      <p>Hygienic food at affordable prices</p>
+    </div>
+    <div class="facility-card">
+      <div class="icon">🔬</div>
+      <h4>Laboratories</h4>
+      <p>Well-equipped science and research labs</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-title">
+    <h2>Contact Us</h2>
+    <p>We're here to answer your questions</p>
+    <div class="line"></div>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>Get In Touch</h3>
+      <p><strong>Address:</strong><br>Ramdeobab College Campus,<br>Near City Center, Maharashtra, India</p>
+      <p><strong>Phone:</strong><br>+91 98765 43210</p>
+      <p><strong>Email:</strong><br>info@ramdeobabcollege.edu.in</p>
+      <p><strong>Office Hours:</strong><br>Monday – Saturday: 9:00 AM – 5:00 PM</p>
+    </div>
+    <div class="contact-form">
+      <input type="text" placeholder="Your Name" />
+      <input type="email" placeholder="Your Email" />
+      <input type="text" placeholder="Subject" />
+      <textarea placeholder="Your Message"></textarea>
+      <button type="button">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2026 <span>Ramdeobab College</span>. All rights reserved. | Excellence in Education</p>
+</footer>
+
+</body>
+</html>
